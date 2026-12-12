@@ -1,0 +1,33 @@
+<article class="task <%= t.meta.overdue ? 'task-overdue' : '' %> <%= t.status === 'Completed' ? 'task-done' : '' %>">
+  <div class="task-plant">
+    <%- include('plant', { stage: t.meta.stage, color: t.meta.cat.color, wilted: t.meta.overdue, label: t.meta.cat.plant }) %>
+  </div>
+  <div class="task-body">
+    <h3><%= t.title %></h3>
+    <% if (t.description) { %><p class="task-desc"><%= t.description %></p><% } %>
+    <div class="chips">
+      <span class="chip" style="--c: <%= t.meta.cat.color %>"><i></i><%= t.category %> · <%= t.meta.cat.plant %></span>
+      <span class="chip prio prio-<%= t.priority.toLowerCase() %>"><%= t.priority %> priority</span>
+      <span class="chip due <%= t.meta.overdue ? 'due-late' : '' %>"><%= t.meta.dueLabel %></span>
+      <% if (t.focusMinutes) { %><span class="chip">💧 <%= t.focusMinutes %> min</span><% } %>
+    </div>
+    <div class="task-actions">
+      <form method="post" action="/tasks/<%= t._id %>/status" class="seg" aria-label="Status">
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <input type="hidden" name="back" value="<%= back %>">
+        <% h.STATUSES.forEach(function (s) { %>
+          <button name="status" value="<%= s %>" class="<%= t.status === s ? 'on' : '' %>" <%= t.status === s ? 'aria-current=true' : '' %>><%= s %></button>
+        <% }) %>
+      </form>
+      <div class="task-links">
+        <% if (t.status !== 'Completed') { %><a class="btn btn-soft btn-sm" href="/tasks/<%= t._id %>/focus">💧 Focus</a><% } %>
+        <a class="btn btn-ghost btn-sm" href="/tasks/<%= t._id %>/edit">Edit</a>
+        <form method="post" action="/tasks/<%= t._id %>?_method=DELETE" data-confirm="Remove &quot;<%= t.title %>&quot; from your garden?">
+          <input type="hidden" name="_csrf" value="<%= csrf %>">
+          <input type="hidden" name="back" value="<%= back %>">
+          <button class="btn btn-ghost btn-sm btn-danger">Delete</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</article>

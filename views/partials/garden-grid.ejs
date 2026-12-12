@@ -1,0 +1,13 @@
+<% if (!plants.length) { %>
+  <p class="empty">Your garden is empty. <a href="/tasks/new">Plant your first task</a> and watch it grow.</p>
+<% } else { %>
+  <div class="garden">
+  <% plants.forEach(function (t) { %>
+    <a class="plot" href="/tasks/<%= t._id %>/focus" title="<%= t.title %> · <%= t.meta.cat.plant %> · <%= t.status %>">
+      <%- include('plant', { stage: t.meta.stage, color: t.meta.cat.color, wilted: t.meta.overdue, label: t.title }) %>
+      <span class="plot-name"><%= t.title %></span>
+      <span class="plot-sub"><%= t.meta.cat.plant %><%= t.meta.overdue ? ' · thirsty' : '' %></span>
+    </a>
+  <% }) %>
+  </div>
+<% } %>

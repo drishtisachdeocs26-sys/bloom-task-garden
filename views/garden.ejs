@@ -1,0 +1,26 @@
+<%- include('partials/head') %>
+<main class="wrap">
+  <div class="page-head">
+    <div>
+      <p class="eyebrow">Lv <%= level.level %> · <%= level.title %> · 🔥 <%= streak %> day streak</p>
+      <h1>The full garden</h1>
+      <p class="lede">Seeds are pending tasks, sprouts are in progress, blooms are done. Grey, drooping plants are overdue and need water.</p>
+    </div>
+  </div>
+
+  <section class="card">
+    <div class="legend">
+      <% Object.keys(h.CATEGORIES).forEach(function (c) { %>
+        <span class="chip" style="--c: <%= h.CATEGORIES[c].color %>"><i></i><%= c %> = <%= h.CATEGORIES[c].plant %></span>
+      <% }) %>
+    </div>
+    <%- include('partials/garden-grid', { plants: plants }) %>
+  </section>
+
+  <section class="stats">
+    <div class="stat"><span class="stat-num"><%= level.done %></span><span>blooms grown</span></div>
+    <div class="stat"><span class="stat-num"><%= level.focus %></span><span>minutes of watering</span></div>
+    <div class="stat"><span class="stat-num"><%= level.xp %></span><span>total XP</span></div>
+  </section>
+</main>
+<%- include('partials/foot') %>

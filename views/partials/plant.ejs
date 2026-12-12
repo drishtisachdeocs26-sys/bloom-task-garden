@@ -1,0 +1,31 @@
+<%
+  // Locals: stage ('seed' | 'sprout' | 'bloom'), color, wilted (bool), label
+  const pStage = locals.stage || 'seed';
+  const pWilted = Boolean(locals.wilted);
+  const pColor = pWilted ? '#a39a85' : (locals.color || '#e0614a');
+  const pLeaf = pWilted ? '#98946f' : '#4c9a64';
+  const pTop = pStage === 'bloom' ? 44 : 62;
+%>
+<svg class="plant plant-<%= pStage %><%= pWilted ? ' is-wilted' : '' %>" viewBox="0 0 100 120" role="img" aria-label="<%= locals.label || pStage %>">
+  <ellipse cx="50" cy="106" rx="35" ry="9" fill="#6f5035"/>
+  <ellipse cx="50" cy="102" rx="31" ry="8" fill="#98734c"/>
+<% if (pStage === 'seed') { %>
+  <ellipse cx="50" cy="97" rx="6" ry="4" fill="#5a3f25" transform="rotate(-20 50 97)"/>
+<% } else { %>
+  <g<%- pWilted ? ' transform="rotate(14 50 102)"' : '' %>>
+    <path d="M50 101 C50 84 50 70 50 <%= pTop %>" stroke="<%= pLeaf %>" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M50 90 C36 88 27 80 25 69 C40 69 48 77 50 90Z" fill="<%= pLeaf %>"/>
+    <path d="M50 82 C64 80 73 72 75 61 C60 61 52 69 50 82Z" fill="<%= pLeaf %>"/>
+  <% if (pStage === 'bloom') { %>
+    <g transform="translate(50 36)">
+    <% for (let i = 0; i < 6; i++) { %>
+      <ellipse cx="0" cy="-11" rx="6.5" ry="11" fill="<%= pColor %>" transform="rotate(<%= i * 60 %>)"/>
+    <% } %>
+      <circle r="6.5" fill="#ffd166"/>
+    </g>
+  <% } else { %>
+    <ellipse cx="50" cy="58" rx="5" ry="9" fill="<%= pLeaf %>"/>
+  <% } %>
+  </g>
+<% } %>
+</svg>

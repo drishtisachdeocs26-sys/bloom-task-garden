@@ -1,0 +1,27 @@
+<%- include('partials/head') %>
+<main class="auth">
+  <section class="auth-art" aria-hidden="true">
+    <p class="eyebrow">Student Task Garden</p>
+    <h1>Your deadlines,<br>in full bloom.</h1>
+    <p class="lede">Create an account to plant tasks, track progress and keep a streak going. Your garden is private to you.</p>
+    <div class="trio">
+      <%- include('partials/plant', { stage: 'bloom', color: '#d9619a' }) %>
+      <%- include('partials/plant', { stage: 'bloom', color: '#3b86c4' }) %>
+      <%- include('partials/plant', { stage: 'sprout', color: '#43a56a' }) %>
+    </div>
+  </section>
+  <section class="auth-card">
+    <h2>Create your garden</h2>
+    <% errors.forEach(function (e) { %><p class="error"><%= e %></p><% }) %>
+    <form method="post" action="/register" novalidate>
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <label>Full name<input name="name" value="<%= form.name || '' %>" required autocomplete="name"></label>
+      <label>Email<input type="email" name="email" value="<%= form.email || '' %>" required autocomplete="email"></label>
+      <label>Password <small>(min 6 characters)</small><input type="password" name="password" required autocomplete="new-password"></label>
+      <label>Confirm password<input type="password" name="confirm" required autocomplete="new-password"></label>
+      <button class="btn btn-primary btn-block">Plant my first seed</button>
+    </form>
+    <p class="switch">Already growing? <a href="/login">Log in</a></p>
+  </section>
+</main>
+<%- include('partials/foot') %>

@@ -1,0 +1,55 @@
+<%- include('partials/head') %>
+<main class="wrap narrow">
+  <div class="page-head">
+    <div>
+      <p class="eyebrow"><%= isEdit ? 'Edit' : 'New seed' %></p>
+      <h1><%= isEdit ? 'Edit task' : 'Plant a task' %></h1>
+    </div>
+  </div>
+
+  <form class="card form" method="post" action="<%= action %>" novalidate>
+    <% errors.forEach(function (e) { %><p class="error"><%= e %></p><% }) %>
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+
+    <label>Title
+      <input name="title" value="<%= task.title %>" maxlength="120" required autofocus placeholder="What needs doing?">
+    </label>
+    <label>Description <small>(optional)</small>
+      <textarea name="description" rows="4" maxlength="1000"><%= task.description %></textarea>
+    </label>
+
+    <div class="row">
+      <label>Category (flower)
+        <select name="category">
+          <% h.CATEGORY_NAMES.forEach(function (c) { %>
+            <option value="<%= c %>" <%= task.category === c ? 'selected' : '' %>><%= c %> · <%= h.CATEGORIES[c].plant %></option>
+          <% }) %>
+        </select>
+      </label>
+      <label>Due date
+        <input type="date" name="dueDate" value="<%= task.dueInput %>" required>
+      </label>
+    </div>
+
+    <div class="row">
+      <label>Priority
+        <select name="priority">
+          <% h.PRIORITIES.forEach(function (p) { %><option <%= task.priority === p ? 'selected' : '' %>><%= p %></option><% }) %>
+        </select>
+      </label>
+      <% if (isEdit) { %>
+      <label>Status
+        <select name="status">
+          <% h.STATUSES.forEach(function (s) { %><option <%= task.status === s ? 'selected' : '' %>><%= s %></option><% }) %>
+        </select>
+      </label>
+      <% } %>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn btn-primary"><%= isEdit ? 'Save changes' : 'Plant it 🌱' %></button>
+      <a class="btn btn-ghost" href="/tasks">Cancel</a>
+    </div>
+  </form>
+</main>
+<%- include('partials/foot') %>

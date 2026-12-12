@@ -1,0 +1,58 @@
+<%- include('partials/head') %>
+<main class="wrap">
+  <div class="page-head">
+    <div>
+      <p class="eyebrow">Task management</p>
+      <h1>Your tasks</h1>
+    </div>
+    <a class="btn btn-primary" href="/tasks/new">+ Plant a task</a>
+  </div>
+
+  <form class="filters card" method="get" action="/tasks">
+    <label class="f-search">Search by title
+      <input type="search" name="q" value="<%= query.q %>" placeholder="e.g. DBMS">
+    </label>
+    <label>Category
+      <select name="category">
+        <option value="">All</option>
+        <% h.CATEGORY_NAMES.forEach(function (c) { %><option <%= query.category === c ? 'selected' : '' %>><%= c %></option><% }) %>
+      </select>
+    </label>
+    <label>Priority
+      <select name="priority">
+        <option value="">All</option>
+        <% h.PRIORITIES.forEach(function (p) { %><option <%= query.priority === p ? 'selected' : '' %>><%= p %></option><% }) %>
+      </select>
+    </label>
+    <label>Status
+      <select name="status">
+        <option value="">All</option>
+        <% h.STATUSES.forEach(function (s) { %><option <%= query.status === s ? 'selected' : '' %>><%= s %></option><% }) %>
+      </select>
+    </label>
+    <label>Sort by
+      <select name="sort">
+        <option value="due" <%= query.sort === 'due' ? 'selected' : '' %>>Due date</option>
+        <option value="urgent" <%= query.sort === 'urgent' ? 'selected' : '' %>>Urgency heat</option>
+        <option value="newest" <%= query.sort === 'newest' ? 'selected' : '' %>>Newest</option>
+      </select>
+    </label>
+    <div class="f-actions">
+      <button class="btn btn-primary">Apply</button>
+      <% if (filtered) { %><a class="btn btn-ghost" href="/tasks">Reset</a><% } %>
+    </div>
+  </form>
+
+  <p class="muted count"><%= tasks.length %> task<%= tasks.length === 1 ? '' : 's' %><%= filtered ? ' match your filters' : '' %></p>
+
+  <% if (!tasks.length) { %>
+    <div class="card"><p class="empty"><%= filtered ? 'No plants match those filters.' : 'No tasks yet.' %> <a href="/tasks/new">Plant one</a>.</p></div>
+  <% } else { %>
+    <div class="task-list">
+      <% tasks.forEach(function (t) { %>
+        <%- include('partials/task-card', { t: t, back: '/tasks' }) %>
+      <% }) %>
+    </div>
+  <% } %>
+</main>
+<%- include('partials/foot') %>

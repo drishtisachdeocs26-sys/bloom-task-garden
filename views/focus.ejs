@@ -1,0 +1,35 @@
+<%- include('partials/head') %>
+<main class="wrap narrow">
+  <div class="focus card" id="focus"
+       data-url="/tasks/<%= task._id %>/focus"
+       data-csrf="<%= csrf %>"
+       data-logged="<%= task.focusMinutes %>">
+    <p class="eyebrow">Focus session</p>
+    <h1><%= task.title %></h1>
+    <p class="muted"><%= task.meta.dueLabel %> · <%= task.priority %> priority · <%= task.category %></p>
+
+    <div class="focus-stage">
+      <%- include('partials/plant', { stage: task.meta.stage, color: task.meta.cat.color, wilted: task.meta.overdue, label: task.title }) %>
+    </div>
+
+    <div class="modes" role="group" aria-label="Session length">
+      <button type="button" class="mode on" data-min="25">25 min</button>
+      <button type="button" class="mode" data-min="45">45 min</button>
+      <button type="button" class="mode" data-min="10">10 min</button>
+    </div>
+
+    <div class="clock" id="clock" aria-live="off">25:00</div>
+
+    <div class="focus-actions">
+      <button type="button" class="btn btn-primary" id="start">Start</button>
+      <button type="button" class="btn btn-ghost" id="reset">Reset</button>
+      <button type="button" class="btn btn-soft" id="log" disabled>Stop &amp; log time</button>
+    </div>
+
+    <p class="focus-msg" id="msg" role="status">
+      💧 <span id="total"><%= task.focusMinutes %></span> minutes of watering so far. Every 5 minutes earns 1 XP.
+    </p>
+    <p><a href="/tasks">← Back to tasks</a></p>
+  </div>
+</main>
+<%- include('partials/foot') %>

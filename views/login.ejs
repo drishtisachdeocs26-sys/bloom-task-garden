@@ -1,0 +1,25 @@
+<%- include('partials/head') %>
+<main class="auth">
+  <section class="auth-art" aria-hidden="true">
+    <p class="eyebrow">Student Task Garden</p>
+    <h1>Finish tasks.<br>Grow a garden.</h1>
+    <p class="lede">Every task you add is a seed. Start it and it sprouts. Complete it and it blooms.</p>
+    <div class="trio">
+      <%- include('partials/plant', { stage: 'seed', color: '#e0614a' }) %>
+      <%- include('partials/plant', { stage: 'sprout', color: '#f2a516' }) %>
+      <%- include('partials/plant', { stage: 'bloom', color: '#8a63c7' }) %>
+    </div>
+  </section>
+  <section class="auth-card">
+    <h2>Welcome back</h2>
+    <% errors.forEach(function (e) { %><p class="error"><%= e %></p><% }) %>
+    <form method="post" action="/login" novalidate>
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <label>Email<input type="email" name="email" value="<%= form.email || '' %>" required autofocus autocomplete="email"></label>
+      <label>Password<input type="password" name="password" required autocomplete="current-password"></label>
+      <button class="btn btn-primary btn-block">Log in</button>
+    </form>
+    <p class="switch">New here? <a href="/register">Create your garden</a></p>
+  </section>
+</main>
+<%- include('partials/foot') %>

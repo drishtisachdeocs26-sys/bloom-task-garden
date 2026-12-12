@@ -1,0 +1,94 @@
+<%- include('partials/head') %>
+<main class="wrap">
+
+  <section class="hero">
+    <div>
+      <p class="eyebrow"><%= greeting %></p>
+      <h1><%= currentUser.name.split(' ')[0] %>, your garden is <em><%= mood %></em>.</h1>
+      <% if (stats.overdue) { %>
+        <p class="lede"><%= stats.overdue %> plant<%= stats.overdue === 1 ? ' is' : 's are' %> wilting from overdue deadlines. Water <%= stats.overdue === 1 ? 'it' : 'them' %> first.</p>
+      <% } else if (stats.total) { %>
+        <p class="lede">Nothing is overdue. Keep the streak alive today.</p>
+      <% } else { %>
+        <p class="lede">Plant your first task to begin.</p>
+      <% } %>
+    </div>
+    <div class="hero-badges">
+      <div class="badge"><span class="badge-num">🔥 <%= streak %></span><span>day streak</span></div>
+      <div class="badge badge-wide">
+        <span class="badge-num">Lv <%= level.level %> · <%= level.title %></span>
+        <div class="bar"><div style="width: <%= level.pct %>%"></div></div>
+        <span><%= level.xp %> XP · <%= level.toNext %> to next level</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats" aria-label="Task summary">
+    <div class="stat"><span class="stat-num"><%= stats.total %></span><span>Total tasks</span></div>
+    <div class="stat stat-pending"><span class="stat-num"><%= stats.pending %></span><span>🌰 Pending</span></div>
+    <div class="stat stat-progress"><span class="stat-num"><%= stats.inProgress %></span><span>🌿 In progress</span></div>
+    <div class="stat stat-done"><span class="stat-num"><%= stats.completed %></span><span>🌸 Completed</span></div>
+    <div class="stat ring-stat">
+      <div class="ring" style="--p: <%= stats.pct %>"><span><%= stats.pct %>%</span></div>
+      <span>of garden in bloom</span>
+    </div>
+  </section>
+
+  <div class="cols">
+    <section class="card">
+      <div class="card-head"><h2>Focus now</h2><span class="muted">ranked by urgency heat</span></div>
+      <% if (!focusNow.length) { %>
+        <p class="empty">Nothing needs attention. Enjoy the sunshine ☀️</p>
+      <% } else { %>
+        <ol class="focus-list">
+        <% focusNow.forEach(function (t, i) { %>
+          <li>
+            <span class="rank"><%= i + 1 %></span>
+            <div class="grow">
+              <strong><%= t.title %></strong>
+              <div class="heat" title="Urgency <%= t.meta.urgency %>"><div style="width: <%= Math.round(t.meta.urgency / maxHeat * 100) %>%"></div></div>
+              <span class="muted <%= t.meta.overdue ? 'late' : '' %>"><%= t.meta.dueLabel %> · <%= t.priority %> priority · <%= t.category %></span>
+            </div>
+            <a class="btn btn-soft btn-sm" href="/tasks/<%= t._id %>/focus">💧 Focus</a>
+          </li>
+        <% }) %>
+        </ol>
+      <% } %>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2>Coming up this week</h2><a href="/tasks?sort=due">All tasks →</a></div>
+      <% if (!upcoming.length) { %>
+        <p class="empty">No deadlines in the next 7 days.</p>
+      <% } else { %>
+        <ul class="upcoming">
+        <% upcoming.forEach(function (t) { %>
+          <li>
+            <span class="dot" style="background: <%= t.meta.cat.color %>"></span>
+            <a href="/tasks/<%= t._id %>/edit"><%= t.title %></a>
+            <span class="muted"><%= t.meta.dueLabel.replace('Due ', '') %></span>
+          </li>
+        <% }) %>
+        </ul>
+      <% } %>
+
+      <h3 class="mini-title">Blooms this week</h3>
+      <div class="week">
+        <% week.forEach(function (d) { %>
+          <div class="week-col">
+            <span class="week-n"><%= d.count || '' %></span>
+            <div class="week-bar" style="height: <%= Math.max(6, Math.round(d.count / weekMax * 64)) %>px"></div>
+            <span class="muted"><%= d.label %></span>
+          </div>
+        <% }) %>
+      </div>
+    </section>
+  </div>
+
+  <section class="card">
+    <div class="card-head"><h2>Your garden</h2><a href="/garden">Open full garden →</a></div>
+    <%- include('partials/garden-grid', { plants: plants }) %>
+  </section>
+
+</main>
+<%- include('partials/foot') %>
